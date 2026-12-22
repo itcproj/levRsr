@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預約服務</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  .container-fluid{
+    padding-right: 0;
+    padding-left: 0
+}
+</style>
+
+</head>
+<body class="bg-body-tertiary">
+<div class="container-fluid">
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #4e070b" aria-label="Main navigation">
+        <a class="navbar-brand" href="/" aria-label="Home">
+            <img src="https://res.cloudinary.com/df0cwejff/image/upload/v1717142161/A103_Red_lmxezx.png" width="40" height="40" alt="NTNU logo">
+            臺師大卡務服務系統-補發
+        </a>
+    </nav>
+</div>  
+<main class="container py-4" style="max-width:480px">
+  <h1 class="h3 mb-3">預約服務</h1>
+  <form id="f" class="card card-body" novalidate>
+    <label class="form-label" for="name">姓名</label>
+    <input class="form-control mb-3" id="name" maxlength="50" autocomplete="name">
+    <label class="form-label" for="email">帳號 Email</label>
+    <input class="form-control mb-3" id="email" type="email" maxlength="100" autocomplete="email">
+    <label class="form-label" for="time">預約時間</label>
+    <input class="form-control" id="time" type="datetime-local">
+    <div class="form-text mb-3">台灣時間。重複送出（姓名與 Email 相同）以最新一次為準。</div>
+    <button class="btn btn-primary" id="btn">送出預約</button>
+  </form>
+  <div id="msg" class="alert mt-3 d-none" role="alert" style="white-space:pre-line"></div>
+</main>
+<script>
+// 換成 Apps Script 部署後的網址（/exec 結尾）
+const API = 'https://script.google.com/macros/s/AKfycbz-rcQrwCXvJYC3ZOw7hKjIqgz4If0k7XCQqKesnDDgCPeg_xnN2cQ33tVn7sOp6hw/exec';
+const $ = id => document.getElementById(id);
+
+function show(ok, text) {
+  $('msg').className = 'alert mt-3 alert-' + (ok ? 'success' : 'danger');
+  $('msg').textContent = text;
+}
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = {
+    name: $('name').value.trim(),
+    email: $('email').value.trim().toLowerCase(),
+    time: $('time').value
+  };
+  if (!data.name || !data.time) return show(false, '預約失敗：沒填名字或時間');
+  if (!data.email || !$('email').checkValidity()) return show(false, '預約失敗：Email 未填或格式錯誤');
+  if (new Date(data.time + '+08:00') <= new Date()) return show(false, '預約失敗：不能選過去的時間');
+
+  $('btn').disabled = true;
+  $('btn').textContent = '送出中…';
+  try {
+    // body 用字串（text/plain），避免 CORS 預檢失敗
+    const res = await fetch(API, { method: 'POST', body: JSON.stringify(data) });
+    const r = await res.json();
+    if (!r.ok) return show(false, '預約失敗：' + r.message);
+    const [y, m, d, h, i] = data.time.split(/[-T:]/);
+    show(true, `預約成功\n姓名：${data.name}\n帳號 Email：${data.email}\n預約時間：${y}年${m}月${d}日 ${h}時${i}分`);
+  } catch (err) {
+    show(false, '無法確認是否預約成功，請檢查網路後再送一次');
+  } finally {
+    $('btn').disabled = false;
+    $('btn').textContent = '送出預約';
+  }
+});
+</script>
+</body>
+</html>
