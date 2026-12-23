@@ -17,6 +17,15 @@
     font-size: 1.2rem;
   }
 
+  @media (max-width: 575.98px) {
+    #msg.pop {
+      position: fixed; top: 50%; left: 1rem; right: 1rem;
+      transform: translateY(-50%); z-index: 1000;
+      box-shadow: 0 0 0 100vmax rgba(0,0,0,.6);
+    }
+    #msg.pop::after { content: "\A\A關閉"; }
+  }
+
   @media only screen and (max-width: 414px) {
    a.navbar-brand {
       font-size: 0.88rem;
@@ -67,8 +76,9 @@ const API = 'https://script.google.com/macros/s/AKfycby5DqAD0LsBzk8GzVbvcL2F7WZJ
 const $ = id => document.getElementById(id);
 
 function show(ok, text) {
-  $('msg').className = 'alert mt-3 alert-' + (ok ? 'success' : 'danger');
+  $('msg').className = 'alert mt-3 alert-' + (ok ? 'success' : 'danger') + ' pop';
   $('msg').textContent = text;
+  $('msg').onclick = () => $('msg').classList.remove('pop');
 }
 
 
@@ -87,12 +97,13 @@ $('f').addEventListener('submit', async e => {
     email: $('email').value.trim().toLowerCase().replace(/^[^@]+$/, '$&@ntnu.edu.tw'),
     time: $('date').value && $('time').value ? $('date').value + 'T' + $('time').value : ''
   };
-  if (!data.name || !data.time) return show(false, '預約失敗：請填姓名或時間');
+  if (!data.name) return show(false, '預約失敗：請填姓名');
+  if (!data.time) return show(false, '預約失敗：請填時間');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return show(false, '預約失敗：Email 未填或格式錯誤');
   const t = data.time.slice(11);
   if (!(t >= '08:30' && t < '12:00' || t >= '13:30' && t < '16:30'))
     return show(false, '預約失敗：時間限 08:30-11:55、13:30-16:25');
-  if (new Date(data.time + '+08:00') <= new Date()) return show(false, '預約失敗：無法選過去的時間');
+  if (new Date(data.time + '+08:00') <= new Date()) return show(false, '預約失敗：無法選已過的時間');
 
   $('btn').disabled = true;
   $('btn').textContent = '送出中…';
