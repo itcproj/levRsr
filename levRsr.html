@@ -8,11 +8,22 @@
 <style>
   .container-fluid{
     padding-right: 0;
-    padding-left: 0
-}
+    padding-left: 0;
+    font-size: 1rem;
+  }
+  
   a.navbar-brand {
     margin-left: 12px;
-}
+    font-size: 1.2rem;
+  }
+
+  @media only screen and (max-width: 414px) {
+   a.navbar-brand {
+      font-size: 0.88rem;
+    }  
+  }
+
+
 </style>
 
 </head>
@@ -35,8 +46,9 @@
     <label class="form-label" for="time">*預約時間</label>
 
     <div class="input-group">
+      <span class="input-group-text">選日期</span>
       <input class="form-control" id="date" type="date" aria-label="預約日期">
-      <select class="form-select" id="time"><option value="">選時間</option></select>
+      <select class="form-select" id="time"><option value="">選時段</option></select>
     </div>
     <div class="form-text mb-3">
       <p>   </p>
