@@ -28,20 +28,23 @@
 <main class="container py-4" style="max-width:480px">
   <h1 class="h3 mb-3">服務證繳回（離職手續）預約時段</h1>
   <form id="f" class="card card-body" novalidate>
-    <label class="form-label" for="name">姓名</label>
+    <label class="form-label" for="name">*姓名</label>
     <input class="form-control mb-3" id="name" maxlength="50" autocomplete="name">
-    <label class="form-label" for="email">校務帳號Email(@ntnu.edu.tw)</label>
-    <input class="form-control mb-3" id="email" type="email" maxlength="100" autocomplete="email">
-    <label class="form-label" for="time">預約時間</label>
+    <label class="form-label" for="email">*校務帳號Email(@ntnu.edu.tw)</label>
+    <input class="form-control mb-3" id="email" type="text" maxlength="100" autocomplete="email">
+    <label class="form-label" for="time">*預約時間</label>
+
     <div class="input-group">
       <input class="form-control" id="date" type="date" aria-label="預約日期">
       <select class="form-select" id="time"><option value="">選時間</option></select>
     </div>
     <div class="form-text mb-3">
       <p>   </p>
+      <p>*必填</p>
       <p>● 服務時間：週一至週五上午8:30至下午4:30（午休、寒暑休、國定假日休息。</p>
       <p>● 地點：師大和平校區Ⅱ 綜合大樓10樓 資訊中心，106臺北市和平東路一段129號之1（分機3746）。</p>
       <p>● 同一申請人重複送出預約，以最新一次為主。</p>
+
     </div>
     <button class="btn btn-primary" id="btn">送出</button>
   </form>
@@ -69,11 +72,11 @@ $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const data = {
     name: $('name').value.trim(),
-    email: $('email').value.trim().toLowerCase(),
+    email: $('email').value.trim().toLowerCase().replace(/^[^@]+$/, '$&@ntnu.edu.tw'),
     time: $('date').value && $('time').value ? $('date').value + 'T' + $('time').value : ''
   };
-  if (!data.name || !data.time) return show(false, '預約失敗：請填名字或時間');
-  if (!data.email || !$('email').checkValidity()) return show(false, '預約失敗：Email 未填或格式錯誤');
+  if (!data.name || !data.time) return show(false, '預約失敗：請填姓名或時間');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return show(false, '預約失敗：Email 未填或格式錯誤');
   const t = data.time.slice(11);
   if (!(t >= '08:30' && t < '12:00' || t >= '13:30' && t < '16:30'))
     return show(false, '預約失敗：時間限 08:30-11:55、13:30-16:25');
