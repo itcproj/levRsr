@@ -30,14 +30,22 @@
     <label class="form-label" for="email">校務帳號Email(@ntnu.edu.tw)</label>
     <input class="form-control mb-3" id="email" type="email" maxlength="100" autocomplete="email">
     <label class="form-label" for="time">預約時間</label>
-    <input class="form-control" id="time" type="datetime-local">
-    <div class="form-text mb-3">台灣時間。重複送出（姓名與 Email 相同）以最新一次為準。</div>
+    <div class="input-group">
+      <input class="form-control" id="date" type="date" aria-label="預約日期">
+      <select class="form-select" id="time"><option value="">選時間</option></select>
+    </div>
+    <div class="form-text mb-3">
+      <p>   </p>
+      <p>● 服務時間：週一至週五上午8:30至下午4:30（午休、寒暑休、國定假日休息。</p>
+      <p>● 地點：師大和平校區Ⅱ 綜合大樓10樓 資訊中心，106臺北市和平東路一段129號之1（分機3746）。</p>
+      <p>● 同一申請人重複送出預約，以最新一次為主。</p>
+    </div>
     <button class="btn btn-primary" id="btn">送出</button>
   </form>
   <div id="msg" class="alert mt-3 d-none" role="alert" style="white-space:pre-line"></div>
 </main>
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbz-rcQrwCXvJYC3ZOw7hKjIqgz4If0k7XCQqKesnDDgCPeg_xnN2cQ33tVn7sOp6hw/exec';
+const API = 'https://script.google.com/macros/s/AKfycby5DqAD0LsBzk8GzVbvcL2F7WZJsB1kqc1x0Z0Z-wUTy8YmD8tZTK-2lmbDCceTP-yG/exec';
 const $ = id => document.getElementById(id);
 
 function show(ok, text) {
