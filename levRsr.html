@@ -133,7 +133,7 @@ $('f').addEventListener('submit', async e => {
     const r = await res.json();
     if (!r.ok) return show(false, '預約失敗 Booking failed：' + r.message);
     const [y, m, d, h, i] = data.time.split(/[-T:]/);
-    show(true, `✅ 預約成功 Booking Confirmed\n姓名 Name：${data.name}\n校務帳號Email(@ntnu.edu.tw)：${data.email}\n預約時間 Appointment Slot：${y}年${m}月${d}日 ${h}時${i}分`);
+    show(true, `✅ 預約成功 Booking Confirmed\n● 姓名 Name：${data.name}\n● 校務帳號Email(@ntnu.edu.tw)：${data.email}\n● 預約時間 Appointment Slot：${y}年${m}月${d}日 ${h}時${i}分`);
   } catch (err) {
     show(false, '無法確認是否預約成功，請檢查網路後，再重新送出 Unable to confirm if the reservation was successful. Please check your internet connection and try submitting again.');
   } finally {
