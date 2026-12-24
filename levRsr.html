@@ -9,13 +9,32 @@
   .container-fluid{
     padding-right: 0;
     padding-left: 0;
-    font-size: 1rem;
+    font-size: clamp(1rem, 4.5vw, 1.5rem);
+    white-space: normal;   /* 太長時可換行 */
   }
   
   a.navbar-brand {
     margin-left: 12px;
     font-size: 1.2rem;
+    white-space: normal;
   }
+  a.navbar-brand img {
+    margin-right: 8px;
+  }
+
+  @media only screen and (max-width: 1322px) {
+      a.navbar-brand { font-size: 1.25rem; 
+     }
+    }
+  @media only screen and (max-width: 767px) {
+      a.navbar-brand { font-size: 1.1rem; 
+     }
+    }
+  @media only screen and (max-width: 414px) {
+      a.navbar-brand { font-size: 0.88rem; }
+      a.navbar-brand img { width: 32px; height: 32px; 
+     }
+    }
 
   @media (max-width: 575.98px) {
     #msg.pop {
@@ -23,7 +42,7 @@
       transform: translateY(-50%); z-index: 1000;
       box-shadow: 0 0 0 100vmax rgba(0,0,0,.6);
     }
-    #msg.pop::after { content: "\A\A關閉"; }
+    #msg.pop::after { content: "\A\A關閉 Close"; }
   }
 
   @media only screen and (max-width: 414px) {
@@ -37,37 +56,38 @@
 
 </head>
 <body class="bg-body-tertiary">
-<div class="container-fluid">
+<div class="container-fluid px-0">
     <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #4e070b" aria-label="Main navigation">
         <a class="navbar-brand" href="https://itcproj.github.io/levRsr/levRsr.html" aria-label="Home">
             <img src="https://res.cloudinary.com/df0cwejff/image/upload/v1717142161/A103_Red_lmxezx.png" width="40" height="40" alt="NTNU logo">
-            臺師大服務證繳回（離職手續）預約系統
+            臺師大服務證繳回（離職手續）預約系統 Faculty and Staff Departure Procedure (ID Card Return) Appointment System
         </a>
     </nav>
 </div>  
 <main class="container py-4" style="max-width:480px">
-  <h1 class="h3 mb-3">服務證繳回（離職手續）預約時段</h1>
+  <h1 class="h3 mb-3">服務證繳回（離職手續）預約時段 Departure Procedure: ID Card Return Appointment</h1>
   <form id="f" class="card card-body" novalidate>
-    <label class="form-label" for="name">*姓名</label>
+    <label class="form-label" for="name">*姓名 Name</label>
     <input class="form-control mb-3" id="name" maxlength="50" autocomplete="name">
-    <label class="form-label" for="email">*校務帳號Email(@ntnu.edu.tw)</label>
+    <label class="form-label" for="email">*校務帳號 Email(@ntnu.edu.tw)</label>
     <input class="form-control mb-3" id="email" type="text" maxlength="100" autocomplete="email">
-    <label class="form-label" for="time">*預約時間</label>
+    <label class="form-label" for="time">*預約時間 Appointment Slot</label>
 
     <div class="input-group">
-      <span class="input-group-text">選日期</span>
+      <span class="input-group-text">選日期 Date</span>
       <input class="form-control" id="date" type="date" aria-label="預約日期">
-      <select class="form-select" id="time"><option value="">選時段</option></select>
+      <select class="form-select" id="time"><option value="">選時段 Time</option></select>
     </div>
+    <button class="btn btn-primary" id="btn">送出 Send</button>
     <div class="form-text mb-3">
       <p>   </p>
       <p>*必填</p>
-      <p>● 服務時間：週一至週五上午8:30至下午4:30（午休、寒暑休、國定假日休息。</p>
-      <p>● 地點：師大和平校區Ⅱ 綜合大樓10樓 資訊中心，106臺北市和平東路一段129號之1（分機3746）。</p>
-      <p>● 同一申請人重複送出預約，以最新一次為主。</p>
+      <p>● 服務時間：週一至週五上午8:30至下午4:30（午休、寒暑休、國定假日休息。 Service Hours: Monday to Friday, 8:30 AM – 4:30 PM (Closed during lunch breaks, winter/summer breaks, and national holidays.)</p>
+      <p>● 地點：師大和平校區Ⅱ 綜合大樓10樓 資訊中心，106臺北市和平東路一段129號之1（分機3746）。 Place: Information Technology Center on the 10th floor of Union Building I , Heping Campus II (No. 129-1, Section 1, Heping East Road, Taipei 106)</p>
+      <p>● 同一申請人重複送出預約，以最新一次為主。 If the same applicant submits multiple appointment requests, the most recent submission will take precedence.</p>
 
     </div>
-    <button class="btn btn-primary" id="btn">送出</button>
+    
   </form>
   <div id="msg" class="alert mt-3 d-none" role="alert" style="white-space:pre-line"></div>
 </main>
@@ -97,25 +117,25 @@ $('f').addEventListener('submit', async e => {
     email: $('email').value.trim().toLowerCase().replace(/^[^@]+$/, '$&@ntnu.edu.tw'),
     time: $('date').value && $('time').value ? $('date').value + 'T' + $('time').value : ''
   };
-  if (!data.name) return show(false, '預約失敗：請填姓名');
-  if (!data.time) return show(false, '預約失敗：請填時間');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return show(false, '預約失敗：Email 未填或格式錯誤');
+  if (!data.name) return show(false, '❌ 預約失敗：請填姓名 Booking failed: Please enter your name.');
+  if (!data.time) return show(false, '❌ 預約失敗：請填時間 Booking failed: Please enter a time.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return show(false, '❌ 預約失敗：Email 未填或格式錯誤 Booking failed: Email missing or format incorrect');
   const t = data.time.slice(11);
   if (!(t >= '08:30' && t < '12:00' || t >= '13:30' && t < '16:30'))
-    return show(false, '預約失敗：時間限 08:30-11:55、13:30-16:25');
-  if (new Date(data.time + '+08:00') <= new Date()) return show(false, '預約失敗：無法選已過的時間');
+    return show(false, '❌ 預約失敗：時間限 08:30-11:55、13:30-16:25 Booking failed: Available times are 08:30–11:55 and 13:30–16:25.');
+  if (new Date(data.time + '+08:00') <= new Date()) return show(false, '❌ 預約失敗：無法選已過的時間 Booking failed: Cannot select a past time.');
 
   $('btn').disabled = true;
-  $('btn').textContent = '送出中…';
+  $('btn').textContent = '⏳送出中… Sending…';
   try {
     // body 用字串（text/plain），避免 CORS 預檢失敗
     const res = await fetch(API, { method: 'POST', body: JSON.stringify(data) });
     const r = await res.json();
-    if (!r.ok) return show(false, '預約失敗：' + r.message);
+    if (!r.ok) return show(false, '預約失敗 Booking failed：' + r.message);
     const [y, m, d, h, i] = data.time.split(/[-T:]/);
-    show(true, `預約成功\n姓名：${data.name}\n校務帳號Email(@ntnu.edu.tw)：${data.email}\n預約時間：${y}年${m}月${d}日 ${h}時${i}分`);
+    show(true, `✅ 預約成功 Booking Confirmed\n姓名 Name：${data.name}\n校務帳號Email(@ntnu.edu.tw)：${data.email}\n預約時間 Appointment Slot：${y}年${m}月${d}日 ${h}時${i}分`);
   } catch (err) {
-    show(false, '無法確認是否預約成功，請檢查網路後，再重新送出');
+    show(false, '無法確認是否預約成功，請檢查網路後，再重新送出 Unable to confirm if the reservation was successful. Please check your internet connection and try submitting again.');
   } finally {
     $('btn').disabled = false;
     $('btn').textContent = '送出';
